@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeLoved. — Transforma o que sentes numa página para sempre</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        :root {
+            --primary: #E93B5A;
+            --primary-hover: #d32f4d;
+            --bg-soft: #FFF9FA;
+            --text-dark: #1A1A1A;
+            --text-muted: #666666;
+            --border: #EAEAEA;
+            --whatsapp: #25D366;
+            --card-blue: #2563EB;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+            color: var(--text-dark);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, .serif { font-family: 'Playfair Display', serif; }
+        .container { max-width: 520px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Navbar */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 18px 20px; max-width: 520px; margin: 0 auto;
+        }
+        .logo { font-size: 22px; font-weight: 600; letter-spacing: -0.5px; cursor: pointer; }
+        .logo span { color: var(--primary); }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            background: var(--primary); color: #FFF; border: none;
+            padding: 14px 28px; border-radius: 50px; font-size: 16px; font-weight: 500;
+            cursor: pointer; transition: 0.2s; text-decoration: none; width: 100%;
+        }
+        .btn:hover { background: var(--primary-hover); }
+        .btn-sm { padding: 10px 20px; font-size: 14px; width: auto; }
+        .btn-outline {
+            background: transparent; color: var(--primary);
+            border: 1.5px solid #F5C2CB; margin-top: 12px;
+        }
+        .btn-whatsapp { background: var(--whatsapp); color: #FFF; font-weight: 600; }
+        .btn-intl { background: var(--card-blue); color: #FFF; font-weight: 600; }
+        
+        /* Hero */
+        .hero { text-align: center; padding: 40px 0 30px; }
+        .hero h1 { font-size: 38px; line-height: 1.18; font-weight: 500; margin-bottom: 18px; }
+        .highlight-box {
+            background: var(--primary); color: #FFF; font-style: italic;
+            padding: 2px 14px 6px; border-radius: 8px; display: inline-block;
+        }
+        .hero p { color: var(--text-muted); font-size: 15px; margin-bottom: 28px; }
+        
+        /* Sections */
+        .section { padding: 40px 0; border-top: 1px solid var(--border); }
+        .section-title { font-size: 32px; line-height: 1.2; margin-bottom: 10px; font-weight: 500; }
+        .section-title span { color: var(--primary); font-style: italic; }
+        .cat-item { padding: 20px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+        .cat-item:last-child { border-bottom: none; }
+        .cat-item h3 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 500; margin-bottom: 6px; }
+        .cat-item p { font-size: 14px; color: var(--text-muted); }
+
+        /* Cards Como Funciona */
+        .step-card {
+            background: var(--bg-soft); border-radius: 16px; padding: 24px;
+            margin-top: 16px; position: relative; overflow: hidden;
+        }
+        .step-card.blue { background: #F4F9FB; }
+        .step-card.green { background: #F4FBF6; }
+        .step-num {
+            position: absolute; right: 16px; top: 8px; font-size: 64px;
+            font-weight: 700; opacity: 0.06; pointer-events: none;
+        }
+        .step-card h4 { font-size: 17px; margin-bottom: 6px; }
+        .step-card p { font-size: 14px; color: var(--text-muted); }
+
+        /* Form (/order) */
+        .hidden { display: none !important; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+        .form-group small { display: block; color: var(--text-muted); font-size: 12px; margin-bottom: 8px; }
+        input, select, textarea {
+            width: 100%; padding: 12px; border: 1px solid #DDD; border-radius: 10px;
+            font-family: 'Inter', sans-serif; font-size: 15px; background: #FFF;
+        }
+        .date-row { display: grid; grid-template-columns: 1fr 1.4fr 1.2fr; gap: 10px; }
+        .nav-buttons { display: flex; justify-content: space-between; align-items: center; margin-top: 30px; gap: 15px; }
+        .btn-back { background: none; border: none; color: var(--text-muted); font-size: 15px; cursor: pointer; padding: 10px; }
+
+        /* Checkout / Paywall */
+        .pay-card {
+            border: 1.5px solid var(--border); border-radius: 16px; padding: 20px;
+            margin-bottom: 16px; background: #FFF;
+        }
+        .pay-badge {
+            display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+            padding: 4px 10px; border-radius: 20px; margin-bottom: 10px;
+        }
+        .badge-mz { background: #E6F8ED; color: #15803D; }
+        .badge-intl { background: #EFF6FF; color: #1D4ED8; }
+        .wallet-box {
+            background: #F9FAFB; border: 1px dashed #CBD5E1; border-radius: 10px;
+            padding: 12px; margin: 12px 0; font-size: 14px;
+        }
+        .unlock-box {
+            margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        /* Generated Page View */
+        .gift-page {
+            min-height: 100vh; background: linear-gradient(180deg, #FFF5F7 0%, #FFFFFF 100%);
+            text-align: center; padding: 40px 20px;
+        }
+        .gift-photo {
+            width: 240px; height: 240px; object-fit: cover; border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(233,59,90,0.15); margin: 20px auto; display: block;
+        }
+        .counter-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+            margin: 24px 0;
+        }
+        .counter-box {
+            background: #FFF; border: 1px solid #F5D0D6; border-radius: 12px; padding: 12px 6px;
+        }
+        .counter-box strong { display: block; font-size: 22px; color: var(--primary); }
+        .counter-box span { font-size: 12px; color: var(--text-muted); }
+        .gift-message {
+            background: #FFF; padding: 24px; border-radius: 16px; border: 1px solid var(--border);
+            font-style: italic; color: #333; margin: 20px 0; white-space: pre-line;
+        }
+        #qrcode { display: flex; justify-content: center; margin: 20px 0; }
+        .share-box { background: #F8F8F8; padding: 16px; border-radius: 12px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <!-- VISTA 1: LANDING PAGE -->
+    <div id="view-home">
+        <nav>
+            <div class="logo" onclick="showView('home')">BeLoved<span>.</span></div>
+            <button class="btn btn-sm" onclick="showView('order')">Começar Agora</button>
+        </nav>
+
+        <div class="container">
+            <div class="hero">
+                <h1>Transforma o que sentes numa página que dura <span class="highlight-box">para sempre</span></h1>
+                <p>Em menos de 3 minutos, cria uma página só para essa pessoa. As fotos, a música, uma mensagem escrita por ti e um contador que nunca pára.</p>
+                <button class="btn" onclick="showView('order')">Criar a minha página →</button>
+                <button class="btn btn-outline" onclick="loadDemo()">Ver uma demo</button>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Nem todo o amor é <span>igual.</span></h2>
+                <p style="color:var(--text-muted); font-size:15px; margin-bottom:16px;">Escolhe o que queres dizer. O resto é igual de simples em todos.</p>
+                
+                <div class="cat-item" onclick="startWithCategory('Para o teu amor')">
+                    <h3>Para o teu amor</h3>
+                    <p>A vossa história, as fotos, a música e o contador de cada segundo juntos.</p>
+                </div>
+                <div class="cat-item" onclick="startWithCategory('Para a mãe ou o pai')">
+                    <h3>Para a mãe ou o pai</h3>
+                    <p>Nem todo o amor é namoro. Também há quem esteja cá desde o início.</p>
+                </div>
+                <div class="cat-item" onclick="startWithCategory('Aniversário')">
+                    <h3>Aniversário</h3>
+                    <p>Uma surpresa que se abre aos poucos, no dia dela ou dele.</p>
+                </div>
+                <div class="cat-item" onclick="startWithCategory('Estamos longe')">
+                    <h3>Estamos longe</h3>
+                    <p>Conta os dias separados e o tempo que falta para o reencontro.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Como funciona</h2>
+                <p style="color:var(--text-muted); font-size:15px;">Um presente inesquecível em 4 passos simples, seja para quem for</p>
+                
+                <div class="step-card blue">
+                    <div class="step-num">1</div>
+                    <h4>Conta a tua história</h4>
+                    <p>Escolhe o tipo de página, diz quem é a pessoa e a data que importa nessa história.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">2</div>
+                    <h4>Personaliza cada detalhe</h4>
+                    <p>Escreve a mensagem, escolhe as fotos e a música. O contador trata do resto sozinho.</p>
+                </div>
+                <div class="step-card green">
+                    <div class="step-num">3</div>
+                    <h4>Recebe o link e o QR Code</h4>
+                    <p>Depois do pagamento, recebes na hora o link da tua página e um QR Code só teu para partilhares.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VISTA 2: FORMULÁRIO DE CRIAÇÃO (/order) -->
+    <div id="view-order" class="hidden">
+        <nav>
+            <div class="logo" onclick="showView('home')">BeLoved<span>.</span></div>
+        </nav>
+        <div class="container" style="padding-top: 20px; padding-bottom: 50px;">
+            <h2 class="serif" style="font-size: 26px; margin-bottom: 24px; text-align: center;">Desde quando esta pessoa está na tua vida?</h2>
+            
+            <div class="form-group">
+                <label>Tipo de Página</label>
+                <select id="inp-cat">
+                    <option value="Para o teu amor">Para o teu amor</option>
+                    <option value="Para a mãe ou o pai">Para a mãe ou o pai</option>
+                    <option value="Aniversário">Aniversário</option>
+                    <option value="Estamos longe">Estamos longe</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Nome da pessoa especial</label>
+                <input type="text" id="inp-name" placeholder="Ex: Maria, Kelvin, Mãe...">
+            </div>
+
+            <div class="form-group">
+                <label>Data</label>
+                <small>Pode ser a data de nascimento dela, ou o dia em que se conheceram.</small>
+                <div class="date-row">
+                    <select id="inp-day"></select>
+                    <select id="inp-month">
+                        <option value="0">Janeiro</option><option value="1">Fevereiro</option>
+                        <option value="2">Março</option><option value="3">Abril</option>
+                        <option value="4">Maio</option><option value="5">Junho</option>
+                        <option value="6">Julho</option><option value="7">Agosto</option>
+                        <option value="8">Setembro</option><option value="9">Outubro</option>
+                        <option value="10">Novembro</option><option value="11">Dezembro</option>
+                    </select>
+                    <select id="inp-year"></select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Mensagem <span style="font-weight:400; color:#888;">(Opcional)</span></label>
+                <textarea id="inp-msg" rows="4" placeholder="Escreve algo que só vocês os dois entendem..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Link da Vossa Música (YouTube) <span style="font-weight:400; color:#888;">(Opcional)</span></label>
+                <input type="url" id="inp-music" placeholder="Cola aqui o link do YouTube...">
+            </div>
+
+            <div class="form-group">
+                <label>Link de uma Foto <span style="font-weight:400; color:#888;">(Opcional)</span></label>
+                <small>Cola o link direto de uma imagem (ex: Google Fotos/Imgur) ou deixa vazio para usar a foto romântica padrão.</small>
+                <input type="url" id="inp-photo" placeholder="https://...">
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn-back" onclick="showView('home')">← Anterior</button>
+                <button class="btn" style="width: auto; flex: 1;" onclick="goToCheckout()">Continuar para Pagamento →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- VISTA 3: BLOQUEIO / PAGAMENTO (MOÇAMBIQUE & INTERNACIONAL) -->
+    <div id="view-checkout" class="hidden">
+        <nav>
+            <div class="logo" onclick="showView('home')">BeLoved<span>.</span></div>
+        </nav>
+        <div class="container" style="padding-top: 10px; padding-bottom: 50px;">
+            <div style="text-align: center; margin-bottom: 24px;">
+                <span style="font-size: 36px;">🔒</span>
+                <h2 class="serif" style="font-size: 28px; margin-top: 6px;">A tua página está pronta!</h2>
+                <p style="color: var(--text-muted); font-size: 14px; margin-top: 6px;">
+                    Página para <strong id="chk-name"></strong> criada com sucesso. Escolhe o método de pagamento para desbloquear o teu link exclusivo e o QR Code.
+                </p>
+            </div>
+
+            <!-- OPÇÃO 1: MOÇAMBIQUE (M-PESA / EMOLA) -->
+            <div class="pay-card">
+                <span class="pay-badge badge-mz">🇲🇿 Moçambique (M-Pesa / eMola)</span>
+                <h3 style="font-size: 18px; margin-bottom: 4px;">Pagamento Móvel — <span id="price-mz-display">150 MT</span></h3>
+                <p style="font-size: 13px; color: var(--text-muted);">Transfere o valor para uma das contas abaixo e envia o comprovativo no WhatsApp para ativação imediata:</p>
+                
+                <div class="wallet-box">
+                    <div><strong>M-Pesa:</strong> <span id="disp-mpesa"></span></div>
+                    <div style="margin-top: 4px;"><strong>eMola:</strong> <span id="disp-emola"></span></div>
+                    <div style="margin-top: 4px; font-size: 12px; color: #555;">Titular: <span id="disp-holder"></span></div>
+                </div>
+
+                <button class="btn btn-whatsapp" onclick="sendWhatsAppOrder()">
+                    Enviar Comprovativo no WhatsApp →
+                </button>
+            </div>
+
+            <!-- OPÇÃO 2: INTERNACIONAL (CARTÃO VISA / MASTERCARD / PAYPAL) -->
+            <div class="pay-card">
+                <span class="pay-badge badge-intl">🌍 Internacional (Cartão / PayPal)</span>
+                <h3 style="font-size: 18px; margin-bottom: 4px;">Visa, Mastercard ou PayPal — <span id="price-intl-display">$4.99 USD</span></h3>
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
+                    Para pagamentos fora de Moçambique com cartão de crédito/débito internacional ou carteira digital.
+                </p>
+                <a id="btn-intl-link" href="#" target="_blank" class="btn btn-intl" onclick="notifyIntlClick()">
+                    Pagar com Cartão / PayPal →
+                </a>
+            </div>
+
+            <!-- ÁREA DE DESBLOQUEIO COM CÓDIGO PIN -->
+            <div class="unlock-box">
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">
+                    Já efetuaste o pagamento? Insere o código de ativação enviado pela nossa equipa:
+                </p>
+                <div style="display: flex; gap: 8px; max-width: 300px; margin: 0 auto;">
+                    <input type="text" id="inp-pin" placeholder="Código PIN" style="text-align: center; font-weight: 600;">
+                    <button class="btn btn-sm" onclick="verifyPin()">Desbloquear</button>
+                </div>
+                <br>
+                <button class="btn-back" onclick="showView('order')" style="font-size: 13px;">← Voltar e editar dados</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- VISTA 4: PÁGINA DO PRESENTE + QR CODE (DESBLOQUEADA) -->
+    <div id="view-gift" class="hidden gift-page">
+        <div class="container">
+            <p id="gift-cat-badge" style="color: var(--primary); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;"></p>
+            <h1 class="serif" style="font-size: 36px; margin-top: 8px;">Amo-te, <span id="gift-name" style="color: var(--primary); font-style: italic;"></span> ❤️</h1>
+            
+            <img id="gift-img" class="gift-photo" src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=500&q=80" alt="Foto do casal">
+
+            <p style="font-size: 14px; color: var(--text-muted); margin-top: 16px;">Juntos há exatamente:</p>
+            <div class="counter-grid" id="counter">
+                <div class="counter-box"><strong id="c-years">0</strong><span>Anos</span></div>
+                <div class="counter-box"><strong id="c-months">0</strong><span>Meses</span></div>
+                <div class="counter-box"><strong id="c-days">0</strong><span>Dias</span></div>
+                <div class="counter-box"><strong id="c-hours">0</strong><span>Horas</span></div>
+                <div class="counter-box"><strong id="c-mins">0</strong><span>Minutos</span></div>
+                <div class="counter-box"><strong id="c-secs">0</strong><span>Segundos</span></div>
+            </div>
+
+            <div id="gift-msg-box" class="gift-message"></div>
+
+            <div id="gift-music-box" class="hidden" style="margin: 20px 0;">
+                <iframe id="yt-player" width="100%" height="180" style="border-radius: 14px;" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+
+            <!-- Área de Partilha e QR Code -->
+            <div id="creator-tools" class="share-box">
+                <h4 style="margin-bottom: 8px;">Página Ativa e Desbloqueada!</h4>
+                <p style="font-size: 13px; color: var(--text-muted);">Guarda o QR Code ou copia o link abaixo para enviares à pessoa especial:</p>
+                <div id="qrcode"></div>
+                <button class="btn btn-sm" onclick="copyShareLink()">Copiar Link da Página</button>
+                <br><br>
+                <button class="btn-back" onclick="showView('home')" style="font-size: 13px;">+ Criar outra página</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // CONFIGURAÇÕES DO TEU NEGÓCIO (EDITA AQUI)
+        // ==========================================
+        const CONFIG = {
+            whatsappNumber: "258840000000",     // Teu número de WhatsApp com código do país (258...)
+            mpesaNumber: "84 000 0000",         // Teu número M-Pesa
+            emolaNumber: "86 000 0000",         // Teu número eMola
+            accountHolder: "Edson Nhavene",     // Nome que aparece na transferência
+            priceMZ: "150 MT",                  // Preço em Meticais
+            priceIntl: "$4.99 USD",             // Preço Internacional
+            intlPaymentLink: "https://paypal.me/teulink", // Link de pagamento internacional (PayPal.me, Stripe Payment Link, Gumroad ou LemonSqueezy)
+            unlockPin: "2026"                   // Código secreto que dás ao cliente após confirmar o pagamento
+        };
+        // ==========================================
+
+        // Aplicar configurações na interface
+        document.getElementById('disp-mpesa').innerText = CONFIG.mpesaNumber;
+        document.getElementById('disp-emola').innerText = CONFIG.emolaNumber;
+        document.getElementById('disp-holder').innerText = CONFIG.accountHolder;
+        document.getElementById('price-mz-display').innerText = CONFIG.priceMZ;
+        document.getElementById('price-intl-display').innerText = CONFIG.priceIntl;
+        document.getElementById('btn-intl-link').href = CONFIG.intlPaymentLink;
+
+        // Preencher dias e anos
+        const daySel = document.getElementById('inp-day');
+        for(let i=1; i<=31; i++) daySel.innerHTML += `<option value="${i}">${i}</option>`;
+        
+        const yearSel = document.getElementById('inp-year');
+        const currentYear = new Date().getFullYear();
+        for(let y=currentYear; y>=1950; y--) yearSel.innerHTML += `<option value="${y}">${y}</option>`;
+
+        let timerInterval;
+        let currentData = null;
+        let currentShareUrl = "";
+
+        function showView(view) {
+            ['home', 'order', 'checkout', 'gift'].forEach(v => {
+                document.getElementById('view-' + v).classList.add('hidden');
+            });
+            document.getElementById('view-' + view).classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        function startWithCategory(cat) {
+            document.getElementById('inp-cat').value = cat;
+            showView('order');
+        }
+
+        function getYouTubeId(url) {
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[2].length === 11) ? match[2] : null;
+        }
+
+        function goToCheckout() {
+            currentData = {
+                c: document.getElementById('inp-cat').value,
+                n: document.getElementById('inp-name').value || 'Meu Amor',
+                d: document.getElementById('inp-day').value,
+                m: document.getElementById('inp-month').value,
+                y: document.getElementById('inp-year').value,
+                t: document.getElementById('inp-msg').value || 'Cada segundo ao teu lado é o meu favorito.',
+                u: document.getElementById('inp-music').value,
+                p: document.getElementById('inp-photo').value
+            };
+
+            const encoded = btoa(encodeURIComponent(JSON.stringify(currentData)));
+            currentShareUrl = window.location.origin + window.location.pathname + '?p=' + encoded;
+
+            document.getElementById('chk-name').innerText = currentData.n;
+            showView('checkout');
+        }
+
+        function sendWhatsAppOrder() {
+            const msg = `Olá! Acabei de criar uma página no *BeLoved.* para *${currentData.n}* (${currentData.c}).\n\nVou enviar agora o comprovativo de pagamento de *${CONFIG.priceMZ}* para receber o código de desbloqueio!\n\nLink do meu pedido: ${currentShareUrl}`;
+            const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+            window.open(waUrl, '_blank');
+        }
+
+        function notifyIntlClick() {
+            alert("Após concluíres o pagamento internacional, envia o comprovativo no nosso WhatsApp para receberes o código PIN de ativação imediata!");
+        }
+
+        function verifyPin() {
+            const enteredPin = document.getElementById('inp-pin').value.trim();
+            if(enteredPin === CONFIG.unlockPin) {
+                window.history.pushState({}, '', '?p=' + btoa(encodeURIComponent(JSON.stringify(currentData))));
+                renderGift(currentData, true);
+            } else {
+                alert("Código PIN incorreto. Efetua o pagamento e solicita o código de ativação.");
+            }
+        }
+
+        function loadDemo() {
+            const demoData = {
+                c: 'Para o teu amor',
+                n: 'Kelvin',
+                d: '13', m: '3', y: '2024',
+                t: 'Desde o dia 13 de Abril de 2024 que a minha vida ganhou outra cor. Obrigado por cada sorriso e por seres o meu porto seguro.',
+                u: 'https://www.youtube.com/watch?v=450p7goxZqg',
+                p: ''
+            };
+            currentShareUrl = window.location.href;
+            renderGift(demoData, true);
+        }
+
+        function renderGift(data, isCreator) {
+            showView('gift');
+            document.getElementById('gift-cat-badge').innerText = data.c;
+            document.getElementById('gift-name').innerText = data.n;
+            document.getElementById('gift-msg-box').innerText = data.t;
+            
+            if(data.p) document.getElementById('gift-img').src = data.p;
+
+            const ytId = data.u ? getYouTubeId(data.u) : null;
+            if(ytId) {
+                document.getElementById('gift-music-box').classList.remove('hidden');
+                document.getElementById('yt-player').src = `https://www.youtube.com/embed/${ytId}`;
+            } else {
+                document.getElementById('gift-music-box').classList.add('hidden');
+            }
+
+            // Gerar QR Code
+            const qrContainer = document.getElementById('qrcode');
+            qrContainer.innerHTML = "";
+            new QRCode(qrContainer, { text: currentShareUrl, width: 150, height: 150 });
+
+            // Iniciar Contador
+            clearInterval(timerInterval);
+            const startDate = new Date(data.y, data.m, data.d, 0, 0, 0);
+            
+            function updateCounter() {
+                const now = new Date();
+                let diff = Math.max(0, now - startDate);
+                
+                const secs = Math.floor(diff / 1000) % 60;
+                const mins = Math.floor(diff / (1000 * 60)) % 60;
+                const hours = Math.floor(diff / (1000 * 60 * 60)) % 24;
+                const totalDays = Math.floor(diff / (1000 * 60 * 60 * 24));
+                
+                const years = Math.floor(totalDays / 365);
+                const months = Math.floor((totalDays % 365) / 30);
+                const days = (totalDays % 365) % 30;
+
+                document.getElementById('c-years').innerText = years;
+                document.getElementById('c-months').innerText = months;
+                document.getElementById('c-days').innerText = days;
+                document.getElementById('c-hours').innerText = hours;
+                document.getElementById('c-mins').innerText = mins;
+                document.getElementById('c-secs').innerText = secs;
+            }
+            updateCounter();
+            timerInterval = setInterval(updateCounter, 1000);
+        }
+
+        function copyShareLink() {
+            navigator.clipboard.writeText(currentShareUrl);
+            alert('Link copiado! Agora podes enviar no WhatsApp.');
+        }
+
+        // Abrir diretamente se aceder através de um link já pago/partilhado (?p=...)
+        window.onload = () => {
+            const params = new URLSearchParams(window.location.search);
+            const p = params.get('p');
+            if(p) {
+                try {
+                    const decoded = JSON.parse(decodeURIComponent(atob(p)));
+                    currentShareUrl = window.location.href;
+                    renderGift(decoded, false);
+                } catch(e) { console.error("Link inválido"); }
+            }
+        };
+    </script>
+</body>
+</html>
+
+
+
+
